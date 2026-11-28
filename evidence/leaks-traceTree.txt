@@ -1,0 +1,669 @@
+DYLD_SHARED_REGION=avoid not supported for simulator
+Process 70575 is not debuggable. Due to security restrictions, leaks can only show or save contents of readonly memory of restricted processes.
+
+Tracing: <AudioPlayer 0x106ed9100> [256]
+
+Found 127 roots referencing: <AudioPlayer 0x106ed9100> [256]
+
+This is a reverse reference tree showing how the specified block is referenced.
+The top node is the specified block, the next level down are blocks that reference that, and so on.
+The number at the start of each line is the number of paths-to-roots going through that node.
+
+    127 <AudioPlayer 0x106ed9100> [256]
+      127 <SharedObjectNativeState 0x106d9b660> [96]    +72: native 0x106d9b6a8
+        127 <std::__shared_ptr_emplace<expo::SharedObject::NativeState> 0x106d06900> [128]    +32:  0x106d06920
+          127 0x1030aa9d0 [16]     +0:  0x1030aa9d0 --> offset 24
+            127 Region Untagged  region + 1412712 0x107158e68
+              61 0x106e48000 [12288] +10561:  0x106e4a941 --> offset 1
+              + 61 <CFXNotificationRegistrar 0x1029e5c50> [192]    +96:  0x1029e5cb0
+              +   61 <CFNotificationCenter 0x1029e5c20> [48]    +16:  0x1029e5c30
+              +     55 <NSNotificationCenter 0x1029e5c00> [32]     +8: _impl 0x1029e5c08
+              +     ! 53 <__NSObserver 0x1093421a0> [32]     +8: nc 0x1093421a8
+              +     ! : 53 <NSMutableArray (Storage) 0x10311a330> [16]     +0: __strong  0x10311a330
+              +     ! :   53 <FigByteStream (FigFileByteStream) 0x10318bc00> [5120]  +4264:  0x10318cca8
+              +     ! :     53 0x106c6d500 [1792]     +8:  0x106c6d508
+              +     ! :       53 0x106dbb330 [112]    +88:  0x106dbb388
+              +     ! :         5 <FigByteStream (ManagedFileByteStream) 0x10929b3e0> [80]    +40:  0x10929b408
+              +     ! :         | 3 <CFData 0x10a005000> [10240]    +64:  0x10a005040
+              +     ! :         | + 3 <FigRetainProxy 0x10a04fb80> [64]    +24:  0x10a04fb98
+              +     ! :         | +   3 <dispatch_source_t 0x10a050180> [128]    +32: [capture] 0x10a0501a0
+              +     ! :         | +     3 <CFDictionary (Key Storage) 0x10a0402e0> [32]     +8: __strong  0x10a0402e8
+              +     ! :         | +       3 <CFDictionary 0x10a019ac0> [64]    +48: __strong _keys 0x10a019af0
+              +     ! :         | +         3 <FigTimebase 0x106fa3900> [384]   +304:  0x106fa3a30
+              +     ! :         | +           3 <FigRenderPipeline (FigAudioQueueRenderPipeline) 0x106db1300> [256]   +144:  0x106db1390
+              +     ! :         | +             3 <FigCFWeakReferenceHolder 0x1093c3860> [32]    +24:  0x1093c3878
+              +     ! :         | +               3 <FigNotificationListenerWeakListenerLink 0x10a01aec0> [64]    +16:  0x10a01aed0
+              +     ! :         | +                 1 Region Stack thread 116 pthread start routine argument 0x1747fb098
+              +     ! :         | +                 1 Region Stack thread 118 pthread start routine argument 0x174913098
+              +     ! :         | +                 1 Region Stack thread 119 pthread start routine argument 0x17499f098
+              +     ! :         | 1 <FigAudioFileInfo 0x10305a080> [320]    +24:  0x10305a098
+              +     ! :         | + 1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x10a0589f0> [48]    +32:  0x10a058a10
+              +     ! :         | +   1 0x106e01980 [384]     +8:  0x106e01988
+              +     ! :         | +     1 Region Stack thread 122 FigSemaphoreWaitRelative (in CoreMedia) 0x174b42ad8
+              +     ! :         | 1 <FigPlaybackItem (File) 0x1093c4000> [2560]  label: I/NNQ.01   +160:  0x1093c40a0
+              +     ! :         |   1 <FigPlayer (File) 0x1093b0f00> [1280]  label: P/CY   +448:  0x1093b10c0
+              +     ! :         |     1 <FigPlayer (Surrogate) 0x109288e40> [192]  label: P/CY    +56:  0x109288e78
+              +     ! :         |       1 <FigPlayer (Coordinator) 0x103136ed0> [112]  label: P/CY    +40:  0x103136ef8
+              +     ! :         |         1 <FigPlayer (Async) 0x1030dad80> [224]  label: P/CY    +48:  0x1030dadb0
+              +     ! :         |           1 0x106ef6100 [64]    +40:  0x106ef6128
+              +     ! :         |             1 Region Stack thread 27 thread-specific-data key 22 0x16fe27190
+              +     ! :         5 <FigByteStream (ManagedFileByteStream) 0x10929b430> [80]    +40:  0x10929b458
+              +     ! :         | 2 <FigPlaybackItem (File) 0x1093c5400> [2560]  label: I/GBN.01   +160:  0x1093c54a0
+              +     ! :         | + 2 <FigPlayer (File) 0x1093b1e00> [1280]  label: P/TK   +448:  0x1093b1fc0
+              +     ! :         | +   2 <FigPlayer (Surrogate) 0x109289380> [192]  label: P/TK    +56:  0x1092893b8
+              +     ! :         | +     2 <FigPlayer (Coordinator) 0x103136610> [112]  label: P/TK    +40:  0x103136638
+              +     ! :         | +       2 <FigPlayer (Async) 0x1093281c0> [224]  label: P/TK    +48:  0x1093281f0
+              +     ! :         | +         1 0x106ef7f40 [64]    +40:  0x106ef7f68
+              +     ! :         | +         ! 1 Region Stack thread 52 thread-specific-data key 22 0x170fa7190
+              +     ! :         | +         1 0x109053640 [64]    +40:  0x109053668
+              +     ! :         | +           1 Region Stack thread 53 thread-specific-data key 22 0x1710bf190
+              +     ! :         | 1 <CFData 0x10a00a000> [10240]    +64:  0x10a00a040
+              +     ! :         | + 1 <FigRetainProxy 0x10a04fd00> [64]    +24:  0x10a04fd18
+              +     ! :         | +   1 <dispatch_source_t 0x10a050300> [128]    +32: [capture] 0x10a050320
+              +     ! :         | +     1 <CFDictionary (Key Storage) 0x10a040080> [32]     +8: __strong  0x10a040088
+              +     ! :         | +       1 <CFDictionary 0x10a019c80> [64]    +48: __strong _keys 0x10a019cb0
+              +     ! :         | +         1 <FigTimebase 0x109293000> [384]   +304:  0x109293130
+              +     ! :         | +           1 <FigRenderPipeline (FigAudioQueueRenderPipeline) 0x106db3900> [256]   +144:  0x106db3990
+              +     ! :         | +             1 0x10a065a10 [48]    +32:  0x10a065a30
+              +     ! :         | +               1 0x1036547e0 [48]    +24:  0x1036547f8
+              +     ! :         | +                 1 <CFArray 0x10311dc20> [96]    +40:  0x10311dc48
+              +     ! :         | +                   1 0x1031e9900 [1280]  +1121:  0x1031e9d61
+              +     ! :         | +                     1 Region libswiftCore.dylib __DATA __bss: 'TupleTypes' + 8 0x22e790ab8
+              +     ! :         | 1 <FigAudioFileInfo 0x103059900> [320]    +24:  0x103059918
+              +     ! :         | + 1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x10a058c30> [48]    +32:  0x10a058c50
+              +     ! :         | +   1 0x106e01f80 [384]     +8:  0x106e01f88
+              +     ! :         | +     1 Region Stack thread 129 FigSemaphoreWaitRelative (in CoreMedia) 0x174f16ad8
+              +     ! :         | 1 <InternalURLAsset 0x106ff1680> [640]   +152:  0x106ff1718
+              +     ! :         |   1 <FigAsset (URLAsset) 0x10919f2c0> [64]    +32:  0x10919f2e0
+              +     ! :         |     1 0x10a03f780 [64]    +40:  0x10a03f7a8
+              +     ! :         |       1 Region Stack thread 59 thread-specific-data key 22 0x1716c3190
+              +     ! :         4 <FigByteStream (ManagedFileByteStream) 0x106f72850> [80]    +40:  0x106f72878
+              +     ! :         | 3 <FigAudioFileInfo 0x103088500> [320]    +24:  0x103088518
+              +     ! :         | + 3 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x1091d89f0> [48]    +32:  0x1091d8a10
+              +     ! :         | +   3 0x109290f00 [384]     +8:  0x109290f08
+              +     ! :         | +     2 <FigSampleBufferConsumer (ToBufferQueue) 0x10915d960> [224]   +152:  0x10915d9f8
+              +     ! :         | +     ! 2 0x1092ba1c0 [80]     +8:  0x1092ba1c8
+              +     ! :         | +     !   2 <CFSet (Value Storage) 0x106e6a7c0> [32]    +16: __strong  0x106e6a7d0
+              +     ! :         | +     !     2 <CFSet 0x1091964f0> [48]    +40: __strong _values 0x109196518
+              +     ! :         | +     !       2 <CMBufferQueue 0x10308ad00> [320]   +160:  0x10308ada0
+              +     ! :         | +     !         2 <FAQ 0x109200e00> [896]    +64:  0x109200e40
+              +     ! :         | +     !           1 <FSAQ 0x109201180> [896]    +16:  0x109201190
+              +     ! :         | +     !           : 1 <FigCFWeakReferenceHolder 0x109179b00> [32]    +24:  0x109179b18
+              +     ! :         | +     !           :   1 0x106ef6ac0 [64]    +40:  0x106ef6ae8
+              +     ! :         | +     !           :     1 0x106ef5b00 [64]    +16:  0x106ef5b10
+              +     ! :         | +     !           :       1 0x1091911d0 [80]    +40:  0x1091911f8
+              +     ! :         | +     !           :         1 <dispatch_source_t 0x109260480> [128]    +88: [capture] 0x1092604d8
+              +     ! :         | +     !           :           1 <caulk::concurrent::(anonymous namespace)::dispatch_impl 0x1090e2080> [320]   +288:  0x1090e21a0
+              +     ! :         | +     !           :             1 0x109013eb0 [16]     +0:  0x109013eb0
+              +     ! :         | +     !           :               1 Region libEmbeddedSystemAUs.dylib __DATA __bss: 'CADeprecated::TSingleton<CADeprecated::RealtimeDeallocator>::sInstance' 0x107f00a98
+              +     ! :         | +     !           1 Region Stack thread 14 FigSemaphoreWaitRelative (in CoreMedia) + 48 0x172e46e38
+              +     ! :         | +     1 Region Stack thread 19 FigSemaphoreWaitRelative (in CoreMedia) 0x173102ad8
+              +     ! :         | 1 <CFData 0x10910c800> [10240]    +64:  0x10910c840
+              +     ! :         |   1 <FigRetainProxy 0x109167e00> [64]    +24:  0x109167e18
+              +     ! :         |     1 <dispatch_source_t 0x1091b1380> [128]    +32: [capture] 0x1091b13a0
+              +     ! :         |       1 <CFDictionary (Key Storage) 0x109027980> [32]     +8: __strong  0x109027988
+              +     ! :         |         1 <CFDictionary 0x109063f00> [64]    +48: __strong _keys 0x109063f30
+              +     ! :         |           1 <FigTimebase 0x106f60900> [384]   +304:  0x106f60a30
+              +     ! :         |             1 <FigRenderPipeline (FigAudioQueueRenderPipeline) 0x106edbd00> [256]   +144:  0x106edbd90
+              +     ! :         |               1 <FigCFWeakReferenceHolder 0x10917b3e0> [32]    +24:  0x10917b3f8
+              +     ! :         |                 1 <FigNotificationListenerWeakListenerLink 0x10912ae80> [64]    +16:  0x10912ae90
+              +     ! :         |                   1 Region Stack thread 13 pthread start routine argument 0x172dbb098
+              +     ! :         4 <FigByteStream (ManagedFileByteStream) 0x10929b4d0> [80]    +40:  0x10929b4f8
+              +     ! :         | 2 <FigAudioFileInfo 0x103059cc0> [320]    +24:  0x103059cd8
+              +     ! :         | + 1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x10a0588a0> [48]    +32:  0x10a0588c0
+              +     ! :         | + ! 1 0x106e01380 [384]     +8:  0x106e01388
+              +     ! :         | + !   1 Region Stack thread 121 FigSemaphoreWaitRelative (in CoreMedia) 0x174ab6ad8
+              +     ! :         | + 1 <FigTrackReader (FigAudioFileTrackReader) 0x1093cec40> [48]    +32:  0x1093cec60
+              +     ! :         | +   1 0x106f9e000 [64]    +40:  0x106f9e028
+              +     ! :         | +     1 0x109071440 [64]    +16:  0x109071450
+              +     ! :         | +       1 0x109073dc0 [64]    +16:  0x109073dd0
+              +     ! :         | +         1 0x109070c40 [64]    +16:  0x109070c50
+              +     ! :         | +           1 0x109053800 [64]    +16:  0x109053810
+              +     ! :         | +             1 Region Stack thread 81 thread-specific-data key 22 0x172843190
+              +     ! :         | 2 <FigPlaybackItem (File) 0x1093c6800> [2560]  label: I/MZX.01   +160:  0x1093c68a0
+              +     ! :         |   1 <FigPlayer (File) 0x1093b0a00> [1280]  label: P/QU   +448:  0x1093b0bc0
+              +     ! :         |   ! 1 <FigPlayer (Surrogate) 0x109289140> [192]  label: P/QU    +56:  0x109289178
+              +     ! :         |   !   1 <FigPlayer (Coordinator) 0x103135960> [112]  label: P/QU    +40:  0x103135988
+              +     ! :         |   !     1 <FigPlayer (Async) 0x106feff00> [224]  label: P/QU    +48:  0x106feff30
+              +     ! :         |   !       1 0x106ef7840 [64]    +40:  0x106ef7868
+              +     ! :         |   !         1 Region Stack thread 48 thread-specific-data key 22 0x170d77190
+              +     ! :         |   1 <FigTimebase 0x106dd3180> [384]    +40:  0x106dd31a8
+              +     ! :         |     1 0x10a07d480 [64]    +40:  0x10a07d4a8
+              +     ! :         |       1 0x1091a2480 [64]    +16:  0x1091a2490
+              +     ! :         |         1 0x10a03f8c0 [64]    +16:  0x10a03f8d0
+              +     ! :         |           1 0x1033c3f00 [128]    +40:  0x1033c3f28
+              +     ! :         |             1 <dispatch_source_t 0x10a104600> [128]    +88: [capture] 0x10a104658
+              +     ! :         |               1 <FAQ 0x10a030a80> [896]   +336:  0x10a030bd0
+              +     ! :         |                 1 Region Stack thread 120 FigSemaphoreWaitRelative (in CoreMedia) 0x174a2ae38
+              +     ! :         4 <FigByteStream (ManagedFileByteStream) 0x1092b7840> [80]    +40:  0x1092b7868
+              +     ! :         | 4 <FigAudioFileInfo 0x10305a300> [320]    +24:  0x10305a318
+              +     ! :         |   2 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x10a058960> [48]    +32:  0x10a058980
+              +     ! :         |   + 2 0x106e01500 [384]     +8:  0x106e01508
+              +     ! :         |   +   1 <FigSampleBufferConsumer (ToBufferQueue) 0x106ee8fc0> [224]   +152:  0x106ee9058
+              +     ! :         |   +   ! 1 0x10a1107d0 [80]     +8:  0x10a1107d8
+              +     ! :         |   +   !   1 <CFSet (Value Storage) 0x10a040b40> [32]     +8: __strong  0x10a040b48
+              +     ! :         |   +   !     1 <CFSet 0x10a064600> [48]    +40: __strong _values 0x10a064628
+              +     ! :         |   +   !       1 <CMBufferQueue 0x10305b980> [320]   +160:  0x10305ba20
+              +     ! :         |   +   !         1 <FAQ 0x10a033480> [896]    +64:  0x10a0334c0
+              +     ! :         |   +   !           1 Region Stack thread 110 FigSemaphoreWaitRelative (in CoreMedia) 0x1744b2e38
+              +     ! :         |   +   1 Region Stack thread 127 FigSemaphoreWaitRelative (in CoreMedia) 0x174dfead8
+              +     ! :         |   1 <FigTrackReader (FigAudioFileTrackReader) 0x1093cee80> [48]    +32:  0x1093ceea0
+              +     ! :         |   + 1 <FigPlaybackBossTrack 0x106d89900> [640]    +32:  0x106d89920
+              +     ! :         |   +   1 <FigCFWeakReferenceHolder 0x10a114200> [32]    +24:  0x10a114218
+              +     ! :         |   +     1 <FigNotificationListenerWeakListenerLink 0x10a01b840> [64]    +16:  0x10a01b850
+              +     ! :         |   +       1 Region Stack thread 114 pthread start routine argument 0x1746e3098
+              +     ! :         |   1 <Seekable_DataSource 0x1091a1bc0> [64]    +16:  0x1091a1bd0
+              +     ! :         |     1 <WAVEAudioFile 0x106e83700> [640]   +104:  0x106e83768
+              +     ! :         |       1 <AudioFileObjectHandle 0x10a018840> [64]    +48:  0x10a018870
+              +     ! :         |         1 0x1091af440 [64]    +40:  0x1091af468
+              +     ! :         |           1 Region Stack thread 46 thread-specific-data key 22 0x170bd3190
+              +     ! :         3 <FigByteStream (ManagedFileByteStream) 0x106ebf660> [80]    +40:  0x106ebf688
+              +     ! :         | 2 <FigAudioFileInfo 0x103088f00> [320]    +24:  0x103088f18
+              +     ! :         | + 2 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x1091d8fc0> [48]    +32:  0x1091d8fe0
+              +     ! :         | +   2 0x109291500 [384]     +8:  0x109291508
+              +     ! :         | +     1 <FigSampleBufferConsumer (ToBufferQueue) 0x10915d6c0> [224]   +152:  0x10915d758
+              +     ! :         | +     ! 1 0x1092ba3a0 [80]     +8:  0x1092ba3a8
+              +     ! :         | +     !   1 <CFSet (Value Storage) 0x106e69ee0> [32]     +8: __strong  0x106e69ee8
+              +     ! :         | +     !     1 <CFSet 0x109195ef0> [48]    +40: __strong _values 0x109195f18
+              +     ! :         | +     !       1 <CMBufferQueue 0x10308a580> [320]   +160:  0x10308a620
+              +     ! :         | +     !         1 <FAQ 0x10914e300> [896]    +64:  0x10914e340
+              +     ! :         | +     !           1 Region Stack thread 5 FigSemaphoreWaitRelative (in CoreMedia) + 48 0x17295ae38
+              +     ! :         | +     1 Region Stack thread 16 FigSemaphoreWaitRelative (in CoreMedia) 0x172f5ead8
+              +     ! :         | 1 <CFData 0x10910a000> [10240]    +64:  0x10910a040
+              +     ! :         |   1 <FigRetainProxy 0x109073f80> [64]    +24:  0x109073f98
+              +     ! :         |     1 <dispatch_source_t 0x1091b1200> [128]    +32: [capture] 0x1091b1220
+              +     ! :         |       1 <CFDictionary (Key Storage) 0x109027a40> [32]     +8: __strong  0x109027a48
+              +     ! :         |         1 <CFDictionary 0x109060940> [64]    +48: __strong _keys 0x109060970
+              +     ! :         |           1 <FigTimebase 0x10907c180> [384]   +304:  0x10907c2b0
+              +     ! :         |             1 <FigRenderPipeline (FigAudioQueueRenderPipeline) 0x106edbe00> [256]   +144:  0x106edbe90
+              +     ! :         |               1 <FigCFWeakReferenceHolder 0x10917a580> [32]    +24:  0x10917a598
+              +     ! :         |                 1 <FigNotificationListenerWeakListenerLink 0x109086d40> [64]    +16:  0x109086d50
+              +     ! :         |                   1 Region Stack thread 6 pthread start routine argument 0x1729e7098
+              +     ! :         3 <FigByteStream (ManagedFileByteStream) 0x106f70410> [80]    +40:  0x106f70438
+              +     ! :         | 2 <FigAudioFileInfo 0x103088780> [320]    +24:  0x103088798
+              +     ! :         | + 2 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x1091d8660> [48]    +32:  0x1091d8680
+              +     ! :         | +   2 0x109290d80 [384]     +8:  0x109290d88
+              +     ! :         | +     1 <FigSampleBufferConsumer (ToBufferQueue) 0x10915d5e0> [224]   +152:  0x10915d678
+              +     ! :         | +     ! 1 0x1092b8640 [80]     +8:  0x1092b8648
+              +     ! :         | +     !   1 <CFSet (Value Storage) 0x106e6a440> [32]    +16: __strong  0x106e6a450
+              +     ! :         | +     !     1 <CFSet 0x1091963d0> [48]    +40: __strong _values 0x1091963f8
+              +     ! :         | +     !       1 <CMBufferQueue 0x10308abc0> [320]   +160:  0x10308ac60
+              +     ! :         | +     !         1 <FAQ 0x109200700> [896]    +64:  0x109200740
+              +     ! :         | +     !           1 Region Stack thread 11 FigSemaphoreWaitRelative (in CoreMedia) + 48 0x172ca2e38
+              +     ! :         | +     1 Region Stack thread 22 FigSemaphoreWaitRelative (in CoreMedia) 0x1732a6ad8
+              +     ! :         | 1 <CFData 0x109105000> [10240]    +64:  0x109105040
+              +     ! :         |   1 <FigRetainProxy 0x109121000> [64]    +24:  0x109121018
+              +     ! :         |     1 <dispatch_source_t 0x1091b0f00> [128]    +32: [capture] 0x1091b0f20
+              +     ! :         |       1 <CFDictionary (Key Storage) 0x109027a00> [32]     +8: __strong  0x109027a08
+              +     ! :         |         1 <CFDictionary 0x109063100> [64]    +48: __strong _keys 0x109063130
+              +     ! :         |           1 <FigTimebase 0x106f61980> [384]   +304:  0x106f61ab0
+              +     ! :         |             1 <FigRenderPipeline (FigAudioQueueRenderPipeline) 0x106edba00> [256]   +144:  0x106edba90
+              +     ! :         |               1 0x1030892c0 [320]    +16:  0x1030892d0
+              +     ! :         |                 1 <ServerClient 0x106ee5f00> [128]    +64: state.value._rawLayout.serverProxy + 16 0x106ee5f40
+              +     ! :         |                   1 Region AudioAnalytics __DATA __common + 40 0x231a7a8d8
+              +     ! :         3 <FigByteStream (ManagedFileByteStream) 0x10929b390> [80]    +40:  0x10929b3b8
+              +     ! :         | 2 <FigAudioFileInfo 0x10305a1c0> [320]    +24:  0x10305a1d8
+              +     ! :         | + 2 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x10a058ae0> [48]    +32:  0x10a058b00
+              +     ! :         | +   2 0x106e01800 [384]     +8:  0x106e01808
+              +     ! :         | +     1 <FigSampleBufferConsumer (ToBufferQueue) 0x103098fc0> [224]   +152:  0x103099058
+              +     ! :         | +     ! 1 0x10a102a80 [80]     +8:  0x10a102a88
+              +     ! :         | +     !   1 <CFSet (Value Storage) 0x10a040ce0> [32]    +16: __strong  0x10a040cf0
+              +     ! :         | +     !     1 <CFSet 0x10a064540> [48]    +40: __strong _values 0x10a064568
+              +     ! :         | +     !       1 <CMBufferQueue 0x10305be80> [320]   +160:  0x10305bf20
+              +     ! :         | +     !         1 <FAQ 0x10a080a80> [896]    +64:  0x10a080ac0
+              +     ! :         | +     !           1 Region Stack thread 117 FigSemaphoreWaitRelative (in CoreMedia) + 48 0x174886e38
+              +     ! :         | +     1 Region Stack thread 123 FigSemaphoreWaitRelative (in CoreMedia) 0x174bcead8
+              +     ! :         | 1 <InternalURLAsset 0x106ff0f00> [640]   +152:  0x106ff0f98
+              +     ! :         |   1 <FigAsset (URLAsset) 0x10919d3c0> [64]    +32:  0x10919d3e0
+              +     ! :         |     1 0x10a03e7c0 [64]    +40:  0x10a03e7e8
+              +     ! :         |       1 Region Stack thread 56 thread-specific-data key 22 0x171493190
+              +     ! :         3 <FigByteStream (ManagedFileByteStream) 0x1092ac500> [80]    +40:  0x1092ac528
+              +     ! :         | 2 <FigAudioFileInfo 0x103059680> [320]    +24:  0x103059698
+              +     ! :         | + 1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x10a058b40> [48]    +32:  0x10a058b60
+              +     ! :         | + ! 1 0x106e02100 [384]     +8:  0x106e02108
+              +     ! :         | + !   1 Region Stack thread 130 FigSemaphoreWaitRelative (in CoreMedia) 0x174fa2ad8
+              +     ! :         | + 1 <FigTrackReader (FigAudioFileTrackReader) 0x1093cf210> [48]    +32:  0x1093cf230
+              +     ! :         | +   1 0x109073e00 [64]    +40:  0x109073e28
+              +     ! :         | +     1 0x109073540 [64]    +16:  0x109073550
+              +     ! :         | +       1 0x109071ec0 [64]    +16:  0x109071ed0
+              +     ! :         | +         1 Region Stack thread 76 thread-specific-data key 22 0x172587190
+              +     ! :         | 1 <FigPlaybackItem (File) 0x1093c8a00> [2560]  label: I/UOP.01   +160:  0x1093c8aa0
+              +     ! :         |   1 <FigPlayer (File) 0x1093b0500> [1280]  label: P/UU   +448:  0x1093b06c0
+              +     ! :         |     1 <FigPlayer (Surrogate) 0x109289200> [192]  label: P/UU    +56:  0x109289238
+              +     ! :         |       1 <FigPlayer (Coordinator) 0x103136f40> [112]  label: P/UU    +40:  0x103136f68
+              +     ! :         |         1 <FigPlayer (Async) 0x106fefb80> [224]  label: P/UU    +48:  0x106fefbb0
+              +     ! :         |           1 0x106ef7980 [64]    +40:  0x106ef79a8
+              +     ! :         |             1 Region Stack thread 49 thread-specific-data key 22 0x170e03190
+              +     ! :         3 <FigByteStream (ManagedFileByteStream) 0x1092b55e0> [80]    +40:  0x1092b5608
+              +     ! :         | 2 <CFData 0x10a002800> [10240]    +64:  0x10a002840
+              +     ! :         | + 2 <FigRetainProxy 0x10a04fa00> [64]    +24:  0x10a04fa18
+              +     ! :         | +   1 0x10a04d480 [64]    +40:  0x10a04d4a8
+              +     ! :         | +   ! 1 0x103257a00 [128]    +40:  0x103257a28
+              +     ! :         | +   !   1 Thread 82  Thread_5591502 $x4 --> offset 80
+              +     ! :         | +   1 <FigCFWeakReferenceHolder 0x1093c20c0> [32]    +24:  0x1093c20d8
+              +     ! :         | +     1 <FigNotificationListenerWeakListenerLink 0x10a019980> [64]    +16:  0x10a019990
+              +     ! :         | +       1 Thread 68  Thread_5591488 $x6
+              +     ! :         | 1 <FigAudioFileInfo 0x103059a40> [320]    +24:  0x103059a58
+              +     ! :         |   1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x10a058a20> [48]    +32:  0x10a058a40
+              +     ! :         |     1 0x106e01c80 [384]     +8:  0x106e01c88
+              +     ! :         |       1 Region Stack thread 126 FigSemaphoreWaitRelative (in CoreMedia) 0x174d72ad8
+              +     ! :         2 <FigByteStream (ManagedFileByteStream) 0x106ebf6b0> [80]    +40:  0x106ebf6d8
+              +     ! :         | 2 <FigAudioFileInfo 0x103088dc0> [320]    +24:  0x103088dd8
+              +     ! :         |   2 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x1091d9110> [48]    +32:  0x1091d9130
+              +     ! :         |     2 0x109291680 [384]     +8:  0x109291688
+              +     ! :         |       1 <FigSampleBufferConsumer (ToBufferQueue) 0x10915ddc0> [224]   +152:  0x10915de58
+              +     ! :         |       + 1 0x1092bb2f0 [80]     +8:  0x1092bb2f8
+              +     ! :         |       +   1 <CFSet (Value Storage) 0x106e6a7e0> [32]     +0: __strong  0x106e6a7e0
+              +     ! :         |       +     1 <CFSet 0x1091965b0> [48]    +40: __strong _values 0x1091965d8
+              +     ! :         |       +       1 <CMBufferQueue 0x10308b0c0> [320]   +160:  0x10308b160
+              +     ! :         |       +         1 <FAQ 0x109202300> [896]    +64:  0x109202340
+              +     ! :         |       +           1 Region Stack thread 4 FigSemaphoreWaitRelative (in CoreMedia) + 48 0x1728cee38
+              +     ! :         |       1 Region Stack thread 24 FigSemaphoreWaitRelative (in CoreMedia) 0x1733bead8
+              +     ! :         2 <FigByteStream (ManagedFileByteStream) 0x106ebfbb0> [80]    +40:  0x106ebfbd8
+              +     ! :         | 1 <CFData 0x1091b4000> [10240]    +64:  0x1091b4040
+              +     ! :         | + 1 <FigRetainProxy 0x1091a3a00> [64]    +24:  0x1091a3a18
+              +     ! :         | +   1 <dispatch_source_t 0x1091b1500> [128]    +32: [capture] 0x1091b1520
+              +     ! :         | +     1 <CFDictionary (Key Storage) 0x109027b80> [32]     +8: __strong  0x109027b88
+              +     ! :         | +       1 <CFDictionary 0x109062380> [64]    +48: __strong _keys 0x1090623b0
+              +     ! :         | +         1 <FigTimebase 0x106fa0600> [384]   +304:  0x106fa0730
+              +     ! :         | +           1 <FigRenderPipeline (FigAudioQueueRenderPipeline) 0x106edbb00> [256]   +144:  0x106edbb90
+              +     ! :         | +             1 <FigCFWeakReferenceHolder 0x10917ac00> [32]    +24:  0x10917ac18
+              +     ! :         | +               1 <FigNotificationListenerWeakListenerLink 0x10912bac0> [64]    +16:  0x10912bad0
+              +     ! :         | +                 1 Region Stack thread 10 pthread start routine argument 0x172c17098
+              +     ! :         | 1 <FigAudioFileInfo 0x103088a00> [320]    +24:  0x103088a18
+              +     ! :         |   1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x1091d86f0> [48]    +32:  0x1091d8710
+              +     ! :         |     1 0x109291200 [384]     +8:  0x109291208
+              +     ! :         |       1 Region Stack thread 18 FigSemaphoreWaitRelative (in CoreMedia) 0x173076ad8
+              +     ! :         2 <FigByteStream (ManagedFileByteStream) 0x106f71680> [80]    +40:  0x106f716a8
+              +     ! :         | 2 <FigAudioFileInfo 0x103088b40> [320]    +24:  0x103088b58
+              +     ! :         |   2 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x1091d8ff0> [48]    +32:  0x1091d9010
+              +     ! :         |     2 0x109291980 [384]     +8:  0x109291988
+              +     ! :         |       1 <FigSampleBufferConsumer (ToBufferQueue) 0x10915d880> [224]   +152:  0x10915d918
+              +     ! :         |       + 1 0x1092b9720 [80]     +8:  0x1092b9728
+              +     ! :         |       +   1 <CFSet (Value Storage) 0x109027e80> [32]    +16: __strong  0x109027e90
+              +     ! :         |       +     1 <CFSet 0x109195830> [48]    +40: __strong _values 0x109195858
+              +     ! :         |       +       1 <CMBufferQueue 0x10308a440> [320]   +160:  0x10308a4e0
+              +     ! :         |       +         1 <FAQ 0x10914dc00> [896]    +64:  0x10914dc40
+              +     ! :         |       +           1 Region Stack thread 7 FigSemaphoreWaitRelative (in CoreMedia) + 48 0x172a72e38
+              +     ! :         |       1 Region Stack thread 21 FigSemaphoreWaitRelative (in CoreMedia) 0x17321aad8
+              +     ! :         2 <FigByteStream (ManagedFileByteStream) 0x10929b480> [80]    +40:  0x10929b4a8
+              +     ! :         | 1 <FigAudioFileInfo 0x103059f40> [320]    +24:  0x103059f58
+              +     ! :         | + 1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x10a058180> [48]    +32:  0x10a0581a0
+              +     ! :         | +   1 0x106e02280 [384]     +8:  0x106e02288
+              +     ! :         | +     1 Region Stack thread 131 FigSemaphoreWaitRelative (in CoreMedia) 0x17502ead8
+              +     ! :         | 1 <FigPlaybackItem (File) 0x10924b200> [2560]  label: I/DOL.01   +160:  0x10924b2a0
+              +     ! :         |   1 <FigPlayer (File) 0x1093b2800> [1280]  label: P/IT   +448:  0x1093b29c0
+              +     ! :         |     1 <FigPlayer (Surrogate) 0x109288c00> [192]  label: P/IT    +56:  0x109288c38
+              +     ! :         |       1 <FigPlayer (Coordinator) 0x103137480> [112]  label: P/IT    +40:  0x1031374a8
+              +     ! :         |         1 <FigPlayer (Async) 0x1030daf40> [224]  label: P/IT    +48:  0x1030daf70
+              +     ! :         |           1 0x1091adc80 [64]    +40:  0x1091adca8
+              +     ! :         |             1 Region Stack thread 47 thread-specific-data key 22 0x170ceb190
+              +     ! :         2 <FigByteStream (ManagedFileByteStream) 0x1092b43c0> [80]    +40:  0x1092b43e8
+              +     ! :         | 2 <FigAudioFileInfo 0x103059b80> [320]    +24:  0x103059b98
+              +     ! :         |   2 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x10a0588d0> [48]    +32:  0x10a0588f0
+              +     ! :         |     2 0x106e01b00 [384]     +8:  0x106e01b08
+              +     ! :         |       1 <FigSampleBufferConsumer (ToBufferQueue) 0x106ee9180> [224]   +152:  0x106ee9218
+              +     ! :         |       + 1 0x10a103840 [80]     +8:  0x10a103848
+              +     ! :         |       +   1 <CFSet (Value Storage) 0x10a040c60> [32]     +0: __strong  0x10a040c60
+              +     ! :         |       +     1 <CFSet 0x10a0649f0> [48]    +40: __strong _values 0x10a064a18
+              +     ! :         |       +       1 <CMBufferQueue 0x10305bc00> [320]   +160:  0x10305bca0
+              +     ! :         |       +         1 <FAQ 0x10a033b80> [896]    +64:  0x10a033bc0
+              +     ! :         |       +           1 Region Stack thread 113 FigSemaphoreWaitRelative (in CoreMedia) + 48 0x174656e38
+              +     ! :         |       1 Region Stack thread 125 FigSemaphoreWaitRelative (in CoreMedia) 0x174ce6ad8
+              +     ! :         1 <FigByteStream (ManagedFileByteStream) 0x106f73ac0> [80]    +40:  0x106f73ae8
+              +     ! :         | 1 <FigAudioFileInfo 0x103088280> [320]    +24:  0x103088298
+              +     ! :         |   1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x1091d8f90> [48]    +32:  0x1091d8fb0
+              +     ! :         |     1 0x109291800 [384]     +8:  0x109291808
+              +     ! :         |       1 <FigSampleBufferConsumer (ToBufferQueue) 0x10915dc00> [224]   +152:  0x10915dc98
+              +     ! :         |         1 0x1092baa80 [80]     +8:  0x1092baa88
+              +     ! :         |           1 <CFSet (Value Storage) 0x106e69800> [32]     +0: __strong  0x106e69800
+              +     ! :         |             1 <CFSet 0x109195b90> [48]    +40: __strong _values 0x109195bb8
+              +     ! :         |               1 <CMBufferQueue 0x10308a6c0> [320]   +160:  0x10308a760
+              +     ! :         |                 1 <FAQ 0x10914ea00> [896]    +64:  0x10914ea40
+              +     ! :         |                   1 Region Stack thread 12 FigSemaphoreWaitRelative (in CoreMedia) + 48 0x172d2ee38
+              +     ! :         1 <FigByteStream (ManagedFileByteStream) 0x106f94c80> [80]    +40:  0x106f94ca8
+              +     ! :         | 1 <FigAudioFileInfo 0x1030883c0> [320]    +24:  0x1030883d8
+              +     ! :         |   1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x1091d8ed0> [48]    +32:  0x1091d8ef0
+              +     ! :         |     1 0x109291380 [384]     +8:  0x109291388
+              +     ! :         |       1 Region Stack thread 15 FigSemaphoreWaitRelative (in CoreMedia) 0x172ed2ad8
+              +     ! :         1 <FigByteStream (ManagedFileByteStream) 0x106f95ef0> [80]    +40:  0x106f95f18
+              +     ! :         | 1 <FigAudioFileInfo 0x1030888c0> [320]    +24:  0x1030888d8
+              +     ! :         |   1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x1091d9170> [48]    +32:  0x1091d9190
+              +     ! :         |     1 0x109291c80 [384]     +8:  0x109291c88
+              +     ! :         |       1 Region Stack thread 20 FigSemaphoreWaitRelative (in CoreMedia) 0x17318ead8
+              +     ! :         1 <FigByteStream (ManagedFileByteStream) 0x106fb83c0> [80]    +40:  0x106fb83e8
+              +     ! :         | 1 <FigAudioFileInfo 0x103088640> [320]    +24:  0x103088658
+              +     ! :         |   1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x1091d8d20> [48]    +32:  0x1091d8d40
+              +     ! :         |     1 0x109291b00 [384]     +8:  0x109291b08
+              +     ! :         |       1 Region Stack thread 23 FigSemaphoreWaitRelative (in CoreMedia) 0x173332ad8
+              +     ! :         1 <FigByteStream (ManagedFileByteStream) 0x10929b340> [80]    +40:  0x10929b368
+              +     ! :         | 1 <FigAudioFileInfo 0x103059e00> [320]    +24:  0x103059e18
+              +     ! :         |   1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x10a058930> [48]    +32:  0x10a058950
+              +     ! :         |     1 0x106e01680 [384]     +8:  0x106e01688
+              +     ! :         |       1 Region Stack thread 124 FigSemaphoreWaitRelative (in CoreMedia) 0x174c5aad8
+              +     ! :         1 <FigByteStream (ManagedFileByteStream) 0x1092adc70> [80]    +40:  0x1092adc98
+              +     ! :           1 <FigAudioFileInfo 0x1030597c0> [320]    +24:  0x1030597d8
+              +     ! :             1 <FigSampleCursorService (FigAudioFileSampleCursorService) 0x10a058a80> [48]    +32:  0x10a058aa0
+              +     ! :               1 0x106e01e00 [384]     +8:  0x106e01e08
+              +     ! :                 1 Region Stack thread 128 FigSemaphoreWaitRelative (in CoreMedia) 0x174e8aad8
+              +     ! 1 <__NSObserver 0x106ddc580> [32]     +8: nc 0x106ddc588
+              +     ! : 1 <_UICache 0x103066cd0> [48]    +40: _noteObserver 0x103066cf8
+              +     ! :   1 Region UIFoundation __DATA __bss: '_sharedFontCache.__sharedFontCache' 0x22f46a0c0
+              +     ! 1 Region Foundation __DATA __bss: '_MergedGlobals' + 40 0x22e76c6d0
+              +     5 <AVCMNotificationDispatcher 0x106ddede0> [32]     +8: _cmNotificationCenter 0x106ddede8
+              +     ! 1 <__NSMallocBlock__ 0x10901b900> [64]  AVFCore  __86-[AVCMNotificationDispatcher addListenerWithWeakReference:callback:name:object:flag..."    +40: __strong [capture] 0x10901b928
+              +     ! : 1 Region Stack thread 8 pthread start routine argument 0x172aff098
+              +     ! 1 <__NSMallocBlock__ 0x109046140> [64]  AVFCore  __86-[AVCMNotificationDispatcher addListenerWithWeakReference:callback:name:object:flag..."    +40: __strong [capture] 0x109046168
+              +     ! : 1 Region Stack thread 9 pthread start routine argument 0x172b8b098
+              +     ! 1 <__NSMallocBlock__ 0x1092b0d40> [64]  AVFCore  __86-[AVCMNotificationDispatcher addListenerWithWeakReference:callback:name:object:flag..."    +40: __strong [capture] 0x1092b0d68
+              +     ! : 1 Region Stack thread 25 pthread start routine argument 0x17344b098
+              +     ! 1 <__NSMallocBlock__ 0x1092b1380> [64]  AVFCore  __86-[AVCMNotificationDispatcher addListenerWithWeakReference:callback:name:object:flag..."    +40: __strong [capture] 0x1092b13a8
+              +     ! : 1 Region Stack thread 17 pthread start routine argument 0x172feb098
+              +     ! 1 Region AVFCore __DATA __bss: 'notificationDispatcherForCMNotificationCenter:.sSharedDispatcher' 0x22f4c5730
+              +     1 Region CoreFoundation __DATA __bss: '__taskCenter' 0x22e6d28c8
+              38 0x109312610 [112]    +61:  0x10931264d
+              + 36 0x1032f2400 [3072]   +488:  0x1032f25e8 --> offset 20
+              + ! 36 Region OS Alloc Once  region + 2040 0x1001c87f8
+              + !   27 <os_transaction_t 0x109335b80> [128]  [6 seconds] ""  Created at: CoreMedia  FigOSTransactionCreateWithProcessName  0x1d0118fff    +24: [capture] 0x109335b98 --> offset 1264
+              + !   : 20 <os_transaction_t 0x109334b00> [128]  [6 seconds] ""  Created at: CoreMedia  FigOSTransactionCreateWithProcessName  0x1d0118fff    +24: [capture] 0x109334b18 --> offset 16
+              + !   : | 16 <InternalURLAsset 0x106ff2580> [640]   +528:  0x106ff2790
+              + !   : | + 16 <FigAsset (URLAsset) 0x1092b3ac0> [64]    +32:  0x1092b3ae0
+              + !   : | +   13 <FigPlaybackItem (Surrogate) 0x109328e00> [224]  label: I/HAL.01    +72:  0x109328e48
+              + !   : | +   ! 13 <FigTimebase 0x106dd0480> [384]    +40:  0x106dd04a8
+              + !   : | +   !   13 <FigTimebase 0x106e14f00> [384]    +24:  0x106e14f18
+              + !   : | +   !     13 0x10a04c0c0 [64]    +40:  0x10a04c0e8
+              + !   : | +   !       13 0x1091a3180 [64]    +16:  0x1091a3190
+              + !   : | +   !         13 0x106ce3800 [128]    +40:  0x106ce3828
+              + !   : | +   !           13 <dispatch_source_t 0x10a104180> [128]    +88: [capture] 0x10a1041d8
+              + !   : | +   !             13 <FAQ 0x10a031f80> [896]   +336:  0x10a0320d0
+              + !   : | +   !               11 <FSAQ 0x10a032300> [896]    +16:  0x10a032310
+              + !   : | +   !               : 10 0x1093c27e0 [32]     +8:  0x1093c27e8
+              + !   : | +   !               : | 10 <CFDictionary (Value Storage) 0x103052a00> [384]    +64: __strong  0x103052a40
+              + !   : | +   !               : |   1 0x109052c40 [64]    +40:  0x109052c68
+              + !   : | +   !               : |   + 1 Region Stack thread 70 thread-specific-data key 22 0x17209b190
+              + !   : | +   !               : |   1 0x109052d40 [64]    +40:  0x109052d68
+              + !   : | +   !               : |   + 1 Region Stack thread 69 thread-specific-data key 22 0x17200f190
+              + !   : | +   !               : |   1 0x1090537c0 [64]    +40:  0x1090537e8
+              + !   : | +   !               : |   + 1 Region Stack thread 80 thread-specific-data key 22 0x1727b7190
+              + !   : | +   !               : |   1 0x109120a40 [64]    +40:  0x109120a68
+              + !   : | +   !               : |   + 1 Region Stack thread 75 thread-specific-data key 22 0x17246f190
+              + !   : | +   !               : |   1 0x109121700 [64]    +40:  0x109121728
+              + !   : | +   !               : |   + 1 Region Stack thread 71 thread-specific-data key 22 0x1721b3190
+              + !   : | +   !               : |   1 0x109121900 [64]    +40:  0x109121928
+              + !   : | +   !               : |   + 1 Region Stack thread 72 thread-specific-data key 22 0x17223f190
+              + !   : | +   !               : |   1 0x1091add40 [64]    +40:  0x1091add68
+              + !   : | +   !               : |   + 1 Region Stack thread 78 thread-specific-data key 22 0x17269f190
+              + !   : | +   !               : |   1 0x1091af280 [64]    +40:  0x1091af2a8
+              + !   : | +   !               : |   + 1 Region Stack thread 77 thread-specific-data key 22 0x172613190
+              + !   : | +   !               : |   1 0x1091af4c0 [64]    +40:  0x1091af4e8
+              + !   : | +   !               : |   + 1 Region Stack thread 68 thread-specific-data key 22 0x171e6b190
+              + !   : | +   !               : |   1 0x1091f6740 [64]    +40:  0x1091f6768
+              + !   : | +   !               : |     1 Region Stack thread 74 thread-specific-data key 22 0x172357190
+              + !   : | +   !               : 1 <CFSet (Value Storage) 0x103052d00> [384]   +216: __strong  0x103052dd8
+              + !   : | +   !               :   1 <CFSet 0x109195860> [48]    +40: __strong _values 0x109195888
+              + !   : | +   !               :     1 Region MediaToolbox __DATA __bss: '_MergedGlobals' + 24 0x22f4cafc0
+              + !   : | +   !               1 <FigRenderPipeline (FigAudioQueueRenderPipeline) 0x106db1e00> [256]    +72:  0x106db1e48
+              + !   : | +   !               : 1 <FigCFWeakReferenceHolder 0x1093c32e0> [32]    +24:  0x1093c32f8
+              + !   : | +   !               :   1 <FigNotificationListenerWeakListenerLink 0x10a01a6c0> [64]    +16:  0x10a01a6d0
+              + !   : | +   !               :     1 Region Stack thread 112 pthread start routine argument 0x1745cb098
+              + !   : | +   !               1 Region Stack thread 111 FigSemaphoreWaitRelative (in CoreMedia) + 48 0x17453ee38
+              + !   : | +   2 <FigPlaybackItem (File) 0x1093c8000> [2560]  label: I/HAL.01  +1320:  0x1093c8528
+              + !   : | +   ! 2 <FigPlayer (File) 0x1093b1900> [1280]  label: P/RU   +448:  0x1093b1ac0
+              + !   : | +   !   2 <FigPlayer (Surrogate) 0x1092895c0> [192]  label: P/RU    +56:  0x1092895f8
+              + !   : | +   !     2 <FigPlayer (Coordinator) 0x103136760> [112]  label: P/RU    +40:  0x103136788
+              + !   : | +   !       2 <FigPlayer (Async) 0x1093288c0> [224]  label: P/RU    +48:  0x1093288f0
+              + !   : | +   !         1 0x109052700 [64]    +40:  0x109052728
+              + !   : | +   !         : 1 Region Stack thread 55 thread-specific-data key 22 0x171407190
+              + !   : | +   !         1 0x10a07e980 [64]    +40:  0x10a07e9a8
+              + !   : | +   !           1 0x10a04c280 [64]    +16:  0x10a04c290
+              + !   : | +   !             1 0x10a03fdc0 [64]    +16:  0x10a03fdd0
+              + !   : | +   !               1 0x106ce0d80 [128]    +40:  0x106ce0da8
+              + !   : | +   !                 1 <dispatch_source_t 0x10a104380> [128]    +88: [capture] 0x10a1043d8
+              + !   : | +   !                   1 <FAQ 0x10a032680> [896]   +336:  0x10a0327d0
+              + !   : | +   !                     1 Region Stack thread 115 FigSemaphoreWaitRelative (in CoreMedia) 0x17476ee38
+              + !   : | +   1 0x10a03e5c0 [64]    +40:  0x10a03e5e8
+              + !   : | +     1 Region Stack thread 58 thread-specific-data key 22 0x171637190
+              + !   : | 4 <os_transaction_t 0x10930ba00> [128]  [6 seconds] ""  Created at: CoreMedia  FigOSTransactionCreateWithProcessName  0x1d0118fff    +24: [capture] 0x10930ba18 --> offset 16
+              + !   : |   2 <InternalURLAsset 0x106ff2300> [640]   +528:  0x106ff2510
+              + !   : |   ! 2 <FigAsset (URLAsset) 0x106f0f240> [64]    +32:  0x106f0f260
+              + !   : |   !   2 <FigPlaybackItem (File) 0x1093c4a00> [2560]  label: I/VGM.01  +1320:  0x1093c4f28
+              + !   : |   !     2 <FigPlayer (File) 0x1093b1400> [1280]  label: P/DD   +448:  0x1093b15c0
+              + !   : |   !       2 <FigPlayer (Surrogate) 0x109289500> [192]  label: P/DD    +56:  0x109289538
+              + !   : |   !         2 <FigPlayer (Coordinator) 0x1031371e0> [112]  label: P/DD    +40:  0x103137208
+              + !   : |   !           2 <FigPlayer (Async) 0x109328620> [224]  label: P/DD    +48:  0x109328650
+              + !   : |   !             1 0x106f9fc00 [64]    +40:  0x106f9fc28
+              + !   : |   !             : 1 Region Stack thread 28 thread-specific-data key 22 0x16feb3190
+              + !   : |   !             1 0x106f9fd00 [64]    +40:  0x106f9fd28
+              + !   : |   !               1 Region Stack thread 50 thread-specific-data key 22 0x170e8f190
+              + !   : |   2 <os_transaction_t 0x10930a680> [128]  [6 seconds] ""  Created at: CoreMedia  FigOSTransactionCreateWithProcessName  0x1d0118fff    +24: [capture] 0x10930a698 --> offset 16
+              + !   : |     1 <InternalURLAsset 0x106ff2080> [640]   +528:  0x106ff2290
+              + !   : |     : 1 <FigAsset (URLAsset) 0x103069500> [64]    +32:  0x103069520
+              + !   : |     :   1 <FigPlaybackItem (Surrogate) 0x1093290a0> [224]  label: I/ABB.01    +72:  0x1093290e8
+              + !   : |     :     1 <FigTimebase 0x106dd0a80> [384]    +40:  0x106dd0aa8
+              + !   : |     :       1 <FigTimebase 0x106c2a880> [384]    +24:  0x106c2a898
+              + !   : |     :         1 <FigCFWeakReferenceHolder 0x1092c6620> [32]    +24:  0x1092c6638
+              + !   : |     :           1 <FigNotificationListenerWeakListenerLink 0x10a018880> [64]    +16:  0x10a018890
+              + !   : |     :             1 0x1093c1c20 [32]     +8:  0x1093c1c28
+              + !   : |     :               1 0x1090700c0 [64]    +40:  0x1090700e8
+              + !   : |     :                 1 Region Stack thread 85 thread-specific-data key 22 0x173707190
+              + !   : |     1 <os_transaction_t 0x109309800> [128]  [6 seconds] ""  Created at: CoreMedia  FigOSTransactionCreateWithProcessName  0x1d0118fff    +24: [capture] 0x109309818 --> offset 16
+              + !   : |       1 <InternalURLAsset 0x106ff1e00> [640]   +528:  0x106ff2010
+              + !   : |         1 <FigAsset (URLAsset) 0x1031ca7c0> [64]    +32:  0x1031ca7e0
+              + !   : |           1 0x10a03ff40 [64]    +40:  0x10a03ff68
+              + !   : |             1 Region Stack thread 63 thread-specific-data key 22 0x171a0b190
+              + !   : 6 <InternalURLAsset 0x106ff2800> [640]   +528:  0x106ff2a10
+              + !   : | 5 <FigAsset (URLAsset) 0x1092b30c0> [64]    +32:  0x1092b30e0
+              + !   : | + 3 <FigPlaybackItem (Surrogate) 0x1093296c0> [224]  label: I/TWE.01    +72:  0x109329708
+              + !   : | + ! 3 <FigTimebase 0x106dd2a00> [384]    +40:  0x106dd2a28
+              + !   : | + !   3 <FigTimebase 0x106fa3000> [384]    +24:  0x106fa3018
+              + !   : | + !     2 <FigTimebase 0x106fa3d80> [384]    +24:  0x106fa3d98
+              + !   : | + !     : 1 0x1091aee40 [64]    +40:  0x1091aee68
+              + !   : | + !     : | 1 0x1091af700 [64]    +16:  0x1091af710
+              + !   : | + !     : |   1 Region Stack thread 66 region + 720 0x171d52e00
+              + !   : | + !     : 1 0x10a07f6c0 [64]    +40:  0x10a07f6e8
+              + !   : | + !     :   1 0x1091a1f40 [64]    +16:  0x1091a1f50
+              + !   : | + !     :     1 0x10a07f9c0 [64]    +16:  0x10a07f9d0
+              + !   : | + !     :       1 0x10a07fe80 [64]    +16:  0x10a07fe90
+              + !   : | + !     :         1 Region Stack thread 67 thread-specific-data key 22 0x171ddf190
+              + !   : | + !     1 0x109073900 [64]    +40:  0x109073928
+              + !   : | + !       1 0x1091adec0 [64]    +16:  0x1091aded0
+              + !   : | + !         1 Region Stack thread 79 thread-specific-data key 22 0x17272b190
+              + !   : | + 1 <AVFigAssetTrackInspector 0x10310ba20> [160]    +32: _figAsset 0x10310ba40
+              + !   : | + ! 1 Region Stack thread 82 region + 136 0x173562bc8
+              + !   : | + 1 <FigPlaybackItem (File) 0x1093c5e00> [2560]  label: I/TWE.01  +1320:  0x1093c6328
+              + !   : | +   1 <FigPlayer (File) 0x1093b3200> [1280]  label: P/BZ   +448:  0x1093b33c0
+              + !   : | +     1 <FigPlayer (Surrogate) 0x109289680> [192]  label: P/BZ    +56:  0x1092896b8
+              + !   : | +       1 <FigPlayer (Coordinator) 0x103135dc0> [112]  label: P/BZ    +40:  0x103135de8
+              + !   : | +         1 <FigPlayer (Async) 0x109328b60> [224]  label: P/BZ    +48:  0x109328b90
+              + !   : | +           1 0x1091f6f80 [64]    +40:  0x1091f6fa8
+              + !   : | +             1 0x10901c780 [64]    +16:  0x10901c790
+              + !   : | +               1 Region Stack thread 54 thread-specific-data key 22 0x171263190
+              + !   : | 1 0x1091a2b00 [64]    +40:  0x1091a2b28
+              + !   : |   1 0x109167540 [64]    +16:  0x109167550
+              + !   : |     1 Region Stack thread 73 thread-specific-data key 22 0x1722cb190
+              + !   : 1 <FigCFWeakReferenceHolder 0x1092c6ee0> [32]    +24:  0x1092c6ef8
+              + !   :   1 <NSMutableArray (Storage) 0x106fefaa0> [224]   +168: __strong  0x106fefb48
+              + !   :     1 <NSMutableArray 0x1033d3540> [48]    +16: __strong storage 0x1033d3550
+              + !   :       1 Region CoreMedia __DATA __bss: 'sFigOSTransactions' + 8 0x22f2cbf78
+              + !   5 Region Dyld Private Memory  region + 106040 0x10075de38
+              + !   : 3 0x10314d000 [10240]  +1036:  0x10314d40c --> offset 13414
+              + !   : | 1 Region Stack thread 3 region + 576 0x170286d80 --> offset 1400
+              + !   : | 1 Region Stack thread 51 region + 432 0x170f1ace0 --> offset 1320
+              + !   : | 1 Region libobjc.A.dylib __DATA __bss: 'objc::AssociationsManager::_mapStorage' 0x22e6bb548
+              + !   : 1 Region Dyld Private Memory  region + 0 0x1007e8000 --> offset 17
+              + !   : | 1 Region __DATA_DIRTY /usr/lib/dyld __DATA_DIRTY __all_image_info: 'dyld_all_image_infos' + 8 0x100438008 --> offset 96
+              + !   : 1 Region dyld_sim __DATA __bss: 'lsl::sPoolBytes' + 16864 0x1002dc960 --> offset 12496
+              + !   1 0x1029e5370 [1280]     +0:  0x1029e5370 --> offset 48
+              + !   : 1 0x1031b6300 [1280]     +0:  0x1031b6300
+              + !   :   1 Region libsystem_c.dylib __DATA __bss: '__atexit' 0x22ebc7f98
+              + !   1 <dispatch_source_t 0x1029e79c0> [128]    +32: [capture] 0x1029e79e0 --> offset 1616
+              + !   : 1 Kernel Pointers Into User Space 
+              + !   1 Region __DATA_DIRTY /usr/lib/system/libsystem_kernel.dylib __DATA_DIRTY __common: '_os_alloc_once_table' + 8 0x100510098 --> offset 1616
+              + !   1 Region __DATA_DIRTY /usr/lib/system/libsystem_platform.dylib __DATA_DIRTY __common: '_os_alloc_heap' 0x10035c040
+              + 2 0x1093128b0 [112]     +8:  0x1093128b8
+              +   2 0x106f23200 [2560]  +1936:  0x106f23990 --> offset 20
+              +     1 <HALDevice 0x1090acc40> [448]    +64:  0x1090acc80
+              +     : 1 0x103249800 [512]   +392:  0x103249988
+              +     :   1 <HALSystem 0x106e16280> [384]   +256:  0x106e16380
+              +     :     1 <HALPlugIn 0x10329f640> [448]    +24:  0x10329f658
+              +     :       1 <HALStream 0x109175500> [384]    +32:  0x109175520
+              +     :         1 0x1090134d0 [16]     +0:  0x1090134d0
+              +     :           1 <HALC_ProxyIOContext 0x10916c600> [1536]   +416:  0x10916c7a0
+              +     :             1 <__NSMallocBlock__ 0x1090c3210> [48]  CoreAudio  invocation function for block in HALC_ProxyObject::HALC_ProxyObject(unsigned int, uns..."    +32:  0x1090c3230
+              +     :               1 0x109164b40 [64]    +40:  0x109164b68
+              +     :                 1 0x109132d10 [112]    +64:  0x109132d50
+              +     :                   1 0x109161200 [96]    +16:  0x109161210
+              +     :                     1 Region __DATA_DIRTY /usr/lib/system/libdispatch.dylib __DATA_DIRTY __bss: '_dispatch_sources' + 8 0x22e6b58a8
+              +     1 <std::__shared_ptr_emplace<std::vector<HALC_ShellObjectMap::ObjectInfo>> 0x1090c1f50> [48]    +40:  0x1090c1f78
+              +       1 0x10915a6c0 [160]     +0:  0x10915a6c0 --> offset 24
+              +         1 Region CoreAudio __DATA __bss: 'StaticContainer<HALC_ShellObjectMap_Statics>::s_statics' 0x2340380d0
+              19 0x103340000 [6144]  +2000:  0x1033407d0
+              + 16 <facebook::hermes::(anonymous namespace)::HermesRuntimeImpl 0x1032aa700> [256]   +136:  0x1032aa788
+              + ! 12 <facebook::react::HermesJSRuntime 0x10311d1a0> [96]    +48:  0x10311d1d0
+              + ! : 12 <std::__function::__func<facebook::react::ReactInstance::ReactInstance(std::unique_ptr<facebook::react::JSRuntime>, std::shared_ptr<facebook::react::MessageQueueThread>, std::shared_ptr<facebook::react::TimerManager>, std::function<void (facebook::jsi::Runtime&, facebook::react::JsErrorHandler::ProcessedError const&)>, facebook::react::jsinspector_modern::HostTarget*)::$_0, void (std::function<void (facebook::jsi::Runtime&)>&&)> 0x1031e0aa0> [80]     +8:  0x1031e0aa8
+              + ! :   12 <facebook::react::RuntimeScheduler_Modern 0x1032daa00> [512]   +264:  0x1032dab08
+              + ! :     12 <std::__shared_ptr_emplace<facebook::react::RuntimeScheduler> 0x10332df50> [48]    +32:  0x10332df70
+              + ! :       7 <std::__shared_ptr_emplace<facebook::react::UIManager> 0x10328e700> [768]    +96:  0x10328e760 --> offset 24
+              + ! :       | 7 <RCTFabricSurface 0x1029ee330> [768]   +200: _surfaceHandler + 184 0x1029ee3f8 --> offset 24
+              + ! :       |   7 <RCTSurfaceHostingProxyRootView 0x103250780> [640]   +448: __strong _surface 0x103250940
+              + ! :       |     7 <UIViewController 0x1031f4400> [1024]    +24: __strong _view 0x1031f4418
+              + ! :       |       7 <NSKVONotifying_UIWindow 0x1031f4000> [1024]   +568: __strong _rootViewController 0x1031f4238
+              + ! :       |         7 <UIWindowLayer 0x103286780> [64]    +48: _window 0x1032867b0
+              + ! :       |           7 0x1031dc140 [320]    +16:  0x1031dc150
+              + ! :       |             1 0x1030de000 [8192]   +416:  0x1030de1a0
+              + ! :       |             + 1 Region Stack thread 61 thread-specific-data key 72 0x1717db320
+              + ! :       |             1 0x1030e8000 [8192]   +416:  0x1030e81a0
+              + ! :       |             + 1 Region Stack thread 57 thread-specific-data key 72 0x1715ab320
+              + ! :       |             1 0x1030ea000 [8192]   +416:  0x1030ea1a0
+              + ! :       |             + 1 Region Stack thread 60 thread-specific-data key 72 0x17174f320
+              + ! :       |             1 0x1090f2000 [8192]   +416:  0x1090f21a0
+              + ! :       |             + 1 Region Stack thread 62 thread-specific-data key 72 0x1718f3320
+              + ! :       |             1 0x1090f6000 [8192]   +416:  0x1090f61a0
+              + ! :       |             + 1 Region Stack thread 65 thread-specific-data key 72 0x171cc7320
+              + ! :       |             1 0x1090fa000 [8192]   +416:  0x1090fa1a0
+              + ! :       |             + 1 Region Stack thread 64 thread-specific-data key 72 0x171a97320
+              + ! :       |             1 0x1090fc000 [8192]   +416:  0x1090fc1a0
+              + ! :       |               1 Region Stack thread 39 thread-specific-data key 72 0x170773320
+              + ! :       5 <std::__shared_ptr_emplace<std::optional<facebook::react::EventDispatcher const>> 0x1033bb600> [512]    +64:  0x1033bb640 --> offset 24
+              + ! :         5 <__NSMallocBlock__ 0x10323e980> [64]  React  invocation function for block in facebook::react::PlatformRunLoopObserver::PlatformRunLoo..."    +40: [capture] 0x10323e9a8 --> offset 24
+              + ! :           5 <CFRunLoopObserver 0x103158f00> [160]   +128:  0x103158f80
+              + ! :             5 <CFSet (Value Storage) 0x106f46ac0> [192]   +168: __strong  0x106f46b68
+              + ! :               5 <CFSet 0x1030a4420> [48]    +40: __strong _values 0x1030a4448
+              + ! :                 5 <CFRunLoop 0x1029f0130> [3072]  +2648:  0x1029f0b88
+              + ! :                   3 <UIEventDispatcher 0x103064cf0> [48]    +24: _runLoop 0x103064d08
+              + ! :                   + 3 <UIEventFetcher 0x1031a00e0> [112]     +8: __strong _eventFetcherSink 0x1031a00e8
+              + ! :                   +   3 <IOHIDEventSystemClient 0x1029f5c30> [640]   +216:  0x1029f5d08
+              + ! :                   +     1 <CFDictionary (Value Storage) 0x1030a24e0> [32]    +16: __strong  0x1030a24f0
+              + ! :                   +     ! 1 <CFDictionary 0x10306b600> [64]    +40: __strong _values 0x10306b628
+              + ! :                   +     !   1 Region IOKit __DATA __bss: '__ioPortCache' 0x22f2d6e20
+              + ! :                   +     1 <__NSMallocBlock__ 0x1030a50e0> [48]  IOKit  __IOHIDEventSystemClientCreateWithType_block_invoke  0x1d02b1a94    +32:  0x1030a5100
+              + ! :                   +     ! 1 0x103036e80 [64]    +24:  0x103036e98
+              + ! :                   +     !   1 Region libsystem_trace.dylib __DATA __data: 'os_state_blocks' 0x22f2c5cf8
+              + ! :                   +     1 Region BackBoardServices __DATA __bss: '_getHIDEventSystemClient.__hidEventSystemClientRef' 0x22ec3d0a0
+              + ! :                   1 0x1030a2ea0 [32]     +8:  0x1030a2ea8
+              + ! :                   + 1 <CFBag 0x10306ba80> [64]    +40:  0x10306baa8
+              + ! :                   +   1 <CFRunLoopSource 0x103124600> [192]    +96:  0x103124660
+              + ! :                   +     1 <BSServiceMainRunLoopQueue 0x1030c8b80> [64]    +32: _source 0x1030c8ba0
+              + ! :                   +       1 Region BoardServices __DATA __bss: '_MergedGlobals.1' + 16 0x22f3c8dc8
+              + ! :                   1 Region GraphicsServices __DATA __bss: '__eventRunLoop' 0x234045610
+              + ! 3 <ExpoRuntime 0x10311d2c0> [96]    +16: pointee 0x10311d2d0
+              + ! : 3 <EXAppContext 0x1032288c0> [224]   +104: __strong _runtime 0x103228928
+              + ! :   3 <ExpoReactNativeFactory 0x1032345a0> [96]    +56: __strong _appContext 0x1032345d8
+              + ! :     3 <AppDelegate 0x10322cb40> [48]    +32: __strong reactNativeFactory 0x10322cb60
+              + ! :       3 <GestureNodeCoordinator 0x103070780> [384]   +232: updateDriver + 16 0x103070868
+              + ! :         2 <GestureNodeCoordinatorShim 0x103286880> [64]     +8: __strong coordinator 0x103286888
+              + ! :         | 2 <UIGestureEnvironment 0x1031a01c0> [112]   +104: __strong _nodeCoordinator 0x1031a0228
+              + ! :         |   2 <UIApplication 0x1029f5eb0> [512]   +336: __strong __gestureEnvironment 0x1029f6000
+              + ! :         |     1 <FBSWorkspace 0x1031f01e0> [80]    +40: __strong _delegate 0x1031f0208
+              + ! :         |     + 1 <FBSWorkspaceCoupler 0x103198ba0> [32]     +8: __strong _lock_workspace 0x103198ba8
+              + ! :         |     +   1 Region FrontBoardServices __DATA __bss: '_sharedInstance.__sharedInstance' 0x230085660
+              + ! :         |     1 <FBSWorkspaceScenesClient 0x10310ae40> [160]    +16: __strong _workspaceDelegate 0x10310ae50
+              + ! :         |       1 <__NSMallocBlock__ 0x10325b030> [48]  FrontBoardServices  __63-[FBSWorkspaceScenesClient requestSceneWithOptions:completion:]_block_in..."    +32: __strong [capture] 0x10325b050
+              + ! :         |         1 0x10332b240 [64]    +40:  0x10332b268
+              + ! :         |           1 0x1033c3a80 [128]    +40:  0x1033c3aa8
+              + ! :         |             1 Thread 67  Thread_5591487 $x4 --> offset 80
+              + ! :         1 <Swift._DictionaryStorage<Gestures.GestureNodeCoordinatorID, Gestures.GestureNodeCoordinatorRegistry.(UnownedCoordinator in $1c933b84c)> 0x10311c780> [96]    +80:  0x10311c7d0
+              + ! :           1 <GestureNodeCoordinatorRegistry 0x1030a4de0> [48]    +32: __strong data.value._rawLayout.coordinators._variant 0x1030a4e00
+              + ! :             1 Region Gestures __DATA __common + 40 0x22ec7e6d8
+              + ! 1 0x10332eee0 [48]    +16:  0x10332eef0
+              + !   1 Region React __DATA __bss: '_MergedGlobals' + 24 0x101e977f0
+              + 2 0x1030b2b00 [256]    +16:  0x1030b2b10
+              + ! 1 0x10305eb80 [384]     +0:  0x10305eb80
+              + ! : 1 Region Untagged  region + 776 0x101050308
+              + ! :   1 Region Dyld Private Memory  region + 49976 0x100730338
+              + ! :     1 Region dyld_sim __DATA __bss: 'lsl::sPoolBytes' + 8952 0x1002daa78 --> offset 96
+              + ! 1 0x10325a430 [48]     +0:  0x10325a430
+              + !   1 <Swift._DictionaryStorage<__C.UIMenuIdentifier, __C.UIMenu> 0x1031b4a00> [1280]  +1016:  0x1031b4df8
+              + !     1 <_UIMenuBuilder.Analysis.Bookkeeping 0x1031c9dc0> [64]    +24: __strong menus._variant 0x1031c9dd8
+              + !       1 <_UIMenuBuilder 0x103067e70> [48]    +32: _currentBookkeeping 0x103067e90
+              + !         1 <UIMainMenuSystem 0x1031f18b0> [80]    +24: __strong _automaticallyRebuildingBuilder 0x1031f18c8
+              + !           1 Region UIKitCore __DATA __bss: '_MergedGlobals.5' + 16 0x22e9289c8
+              + 1 <hermes::vm::sampling_profiler::(anonymous namespace)::SamplingProfilerPosix 0x103075b80> [320]   +264:  0x103075c88
+              +   1 0x1033f4820 [32]    +16:  0x1033f4830
+              +     1 <hermes::vm::sampling_profiler::(anonymous namespace)::SamplerPosix 0x1032ab600> [256]    +88:  0x1032ab658
+              +       1 Region hermesvm __DATA __bss: '_MergedGlobals' 0x10154dec8
+              5 0x108534000 [131072] +15777:  0x108537da1 --> offset 3
+              + 5 <ScheduledSlicePlayer2 0x106eecf00> [768]   +712:  0x106eed1c8
+              +   5 <std::__shared_ptr_emplace<AudioQueueObject::ConverterConnection> 0x1090e4000> [1280]   +216:  0x1090e40d8
+              +     5 <AudioQueueObject 0x1090b7200> [2560]   +304:  0x1090b7330 --> offset 24
+              +       4 <MEMixerChannel 0x109274a00> [2560]    +16:  0x109274a10
+              +       ! 4 0x1090ea700 [256]    +16:  0x1090ea710
+              +       !   4 <MEOutputStreamClient 0x10916f000> [1536]   +648:  0x10916f288
+              +       !     2 0x10925c820 [32]    +16:  0x10925c830
+              +       !     : 2 <std::__shared_ptr_emplace<AQMEIO_HAL> 0x106fb5200> [1536]   +112:  0x106fb5270
+              +       !     :   2 0x109268000 [3584]    +16:  0x109268010 --> offset 24
+              +       !     :     2 <HALC_ProxyIOContext 0x10916ea00> [1536]   +112:  0x10916ea70
+              +       !     :       1 <__NSMallocBlock__ 0x1091971b0> [48]  CoreAudio  invocation function for block in HALC_ProxyObject::HALC_ProxyObject(unsigned int, uns..."    +32:  0x1091971d0
+              +       !     :       | 1 0x10901c9c0 [64]    +40:  0x10901c9e8
+              +       !     :       |   1 0x1090516c0 [64]    +16:  0x1090516d0
+              +       !     :       |     1 0x106f9cc80 [64]    +16:  0x106f9cc90
+              +       !     :       |       1 0x109120000 [64]    +16:  0x109120010
+              +       !     :       |         1 0x109073cc0 [64]    +16:  0x109073cd0
+              +       !     :       |           1 0x1091ac900 [64]    +16:  0x1091ac910
+              +       !     :       |             1 0x1091accc0 [64]    +16:  0x1091accd0
+              +       !     :       |               1 0x1091ac840 [64]    +16:  0x1091ac850
+              +       !     :       |                 1 0x106ef7080 [64]    +16:  0x106ef7090
+              +       !     :       |                   1 0x109190960 [80]    +40:  0x109190988
+              +       !     :       |                     1 <dispatch_source_t 0x1091b3280> [128]    +88: [capture] 0x1091b32d8
+              +       !     :       |                       1 0x1091d87e0 [48]    +32:  0x1091d8800
+              +       !     :       |                         1 Region caulk __DATA __bss: 'caulk::cf_preferences::monitor::instance()::global' 0x2688ef568
+              +       !     :       1 Region Stack thread 26 mach_msg_overwrite (in libsystem_kernel.dylib) + 80 0x1735eea30 --> offset 544
+              +       !     1 <MEMixerChannel 0x106f21400> [2560]   +720:  0x106f216d0 --> offset 200
+              +       !     : 1 <AudioQueueObject 0x1093c9e00> [2560]   +112:  0x1093c9e70 --> offset 8
+              +       !     :   1 0x1093a17d0 [16]     +0:  0x1093a17d0 --> offset 2104
+              +       !     :     1 0x1031f9000 [4096]  +3416:  0x1031f9d58
+              +       !     :       1 Region libFontParser.dylib __DATA __data: 'TLockedLRUCache<TFontCacheNode, 48ul>::sSharedCache' 0x23089cbb8
+              +       !     1 <MEMixerChannel 0x10927e800> [2560]   +720:  0x10927ead0 --> offset 200
+              +       !       1 <CA_UISoundClientBase 0x106e5f480> [448]   +112:  0x106e5f4f0 --> offset 8
+              +       !         1 0x109013db0 [16]     +0:  0x109013db0
+              +       !           1 Region AudioToolbox __DATA __bss: 'gImmortalNullUISoundPlayer' 0x230491fc0
+              +       1 <AudioQueueOwner 0x1091f4a80> [64]    +24:  0x1091f4a98
+              +         1 0x1030ab210 [16]     +8:  0x1030ab218 --> offset 48
+              +           1 0x1032df200 [2560]  +2032:  0x1032df9f0
+              +             1 0x109130070 [112]     +8:  0x109130078
+              +               1 Region AudioToolboxCore __DATA __bss: 'CA::OpaqueObject::(anonymous namespace)::OpaqueObjectMgr::sInstance' 0x22fcd1438
+              2 <CA::Render::Image 0x103628000> [192]   +113:  0x103628071
+              + 1 0x103144660 [32]    +16:  0x103144670
+              + ! 1 0x103140180 [128]     +8:  0x103140188
+              + !   1 0x10313c120 [96]    +16:  0x10313c130
+              + !     1 0x106cec000 [48]     +8:  0x106cec008
+              + !       1 <CAContext._impl (malloc) 0x1031dc8c0> [320]   +192:  0x1031dc980
+              + !         1 <CAContext 0x106ddea00> [32]     +8: _impl 0x106ddea08
+              + !           1 <NSMutableArray (Storage) 0x1031187c0> [16]     +0: __strong  0x1031187c0
+              + !             1 <NSMutableArray 0x103066130> [48]    +16: __strong storage 0x103066140
+              + !               1 <NSMutableOrderedSet 0x1032935a0> [32]    +24: storage + 8 0x1032935b8
+              + !                 1 <_UIContextBinder 0x1031f07d0> [80]    +32: __strong _contexts 0x1031f07f0
+              + !                   1 <UIWindowScene 0x103250000> [640]   +352: __strong _contextBinder 0x103250160
+              + !                     1 <NSMapTable (Key Storage) 0x103278780> [32]    +24: __strong  0x103278798
+              + !                       1 <NSMapTable 0x1032d7a80> [128]     +8: __strong keys.items 0x1032d7a88
+              + !                         1 <_UIKeyWindowSceneStack 0x1030653b0> [48]     +8: __strong _recordsByWindowScene 0x1030653b8
+              + !                           1 <_UIKeyWindowEvaluator 0x1032282a0> [224]   +184: __strong _keyWindowSceneStack 0x103228358
+              + !                             1 <__NSMallocBlock__ 0x1032595f0> [48]  UIKitCore  __30-[_UIKeyWindowEvaluator _init]_block_invoke  0x1c499b448    +32: __strong [capture] 0x103259610
+              + !                               1 <BSLogStateCaptureEntry 0x103290e60> [32]    +16: __strong _captureBlock 0x103290e70
+              + !                                 1 <NSMutableDictionary (Storage) 0x106c29680> [384]   +264: __strong  0x106c29788
+              + !                                   1 <NSMutableDictionary 0x10319bd80> [32]     +8: __strong storage 0x10319bd88
+              + !                                     1 Region BaseBoard __DATA __bss: '_MergedGlobals' + 8 0x22f3c48f0
+              + 1 <CABackingStore 0x106e88200> [512]   +424:  0x106e883a8
+              +   1 Region QuartzCore __DATA __bss: 'buffer_list' 0x22e7f00c8
+              1 Region Stack thread 0 mach_msg2_trap (in libsystem_kernel.dylib) 0x16fd9ca78 --> offset 2048
+              1 Region Stack thread 1 mach_msg2_trap (in libsystem_kernel.dylib) 0x17016dcd8 --> offset 2048

@@ -1,0 +1,10 @@
+cycles=0 AudioPlayer=11 AVPlayer=11
+  threads=31
+cycles=1 AudioPlayer=22 AVPlayer=22
+  threads=51
+cycles=5 AudioPlayer=66 AVPlayer=66
+  threads=140
+cycles=15 AudioPlayer=176 AVPlayer=176
+  threads=358
+cycles=15 +60s idle AudioPlayer=176 AVPlayer=176
+  threads=359

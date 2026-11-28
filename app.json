@@ -1,0 +1,1 @@
+{ "expo": { "name": "AudioReleaseRepro", "slug": "audio-release-repro", "version": "1.0.0", "ios": { "bundleIdentifier": "dev.repro.audiorelease" }, "plugins": ["expo-audio", "./plugins/withSceneLifecycle"] } }

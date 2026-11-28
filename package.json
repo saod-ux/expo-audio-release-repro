@@ -1,0 +1,19 @@
+{
+  "name": "expo-audio-release-repro",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "private": true,
+  "scripts": {
+    "ios": "expo run:ios --configuration Release"
+  },
+  "dependencies": {
+    "expo": "~57.0.27",
+    "expo-audio": "~57.0.5",
+    "react": "19.2.3",
+    "react-native": "0.86.3"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.18",
+    "typescript": "~6.0.3"
+  }
+}
