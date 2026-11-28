@@ -1,0 +1,7 @@
+cycles	AudioPlayer	AVPlayer	threads	footprint
+0	11	11	30	32 MB
+5	66	66	139	50 MB
+15	176	176	359	90 MB
+30	341	341	690	149 MB
+45	77	77	160	77 MB
+45+60s	77	77	161	77 MB

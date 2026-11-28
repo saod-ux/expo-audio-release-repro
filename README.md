@@ -1,4 +1,4 @@
-# expo-audio: players from `createAudioPlayer()` are never deallocated on iOS after `remove()` and `release()`
+# expo-audio: on iOS, `remove()` and `release()` do not free a player; it stays alive (with two threads) until a JavaScript garbage collection
 
 Minimal reproduction (no other code). The app creates 11 players with `createAudioPlayer()`. Each time it leaves the
 foreground it pauses every player, calls `remove()` and then `release()`, and drops its references; each time it
@@ -29,7 +29,8 @@ ps -M -p $PID | tail -n +2 | wc -l      # threads
 
 ## Expected
 
-11 `AudioPlayer` / `AVPlayer` objects alive at any time; the thread count stays flat.
+After `release()`, the native player is freed at once: 11 `AudioPlayer` / `AVPlayer` objects alive at any time; the
+thread count stays flat.
 
 ## Actual (measured)
 
@@ -40,6 +41,22 @@ ps -M -p $PID | tail -n +2 | wc -l      # threads
 | 5 | 66 | 55 | 66 | 66 | 139–140 |
 | 15 | 176 | 165 | 176 | 176 | 358 |
 | 15, then 60 s idle | 176 | 165 | 176 | 176 | 359 |
+
+**Longer run (correction, 2026-11-28):** the players are not leaked for ever. They stay alive until a JavaScript
+garbage collection collects their JS objects, which here took between 30 and 45 cycles (`evidence/counts-45-cycles.tsv`):
+
+| Returns to the foreground | `AudioPlayer` alive | `AVPlayer` alive | Threads | Footprint |
+|---|---|---|---|---|
+| 0 | 11 | 11 | 30 | 32 MB |
+| 5 | 66 | 66 | 139 | 50 MB |
+| 15 | 176 | 176 | 359 | 90 MB |
+| 30 | 341 | 341 | 690 | 149 MB |
+| 45 | 77 | 77 | 160 | 77 MB |
+| 45, then 60 s idle | 77 | 77 | 161 | 77 MB |
+
+So `release()` (documented as detaching the native object "to let the native object deallocate before the JS object
+gets deallocated by the JS garbage collector") and `remove()` do not free the player; only the garbage collector does,
+late, and meanwhile each player keeps its `AVPlayer` and two threads (690 threads at 30 cycles here).
 
 Each leaked `AVPlayer` keeps two media threads alive (`faq_enqueueSourceDataThread`, `audioMentorThread`, from
 `sample`: 22 and 23 such threads with 22 players alive). `release()` returns normally: the disposal counter is updated
